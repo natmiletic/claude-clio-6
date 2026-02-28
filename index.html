@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clio Websites — Top Rated Canadian Web Design Agency</title>
+  <meta name="description" content="Clio Websites — Canada's top-rated web design agency. Custom-built, high-performance websites that convert visitors into clients." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand:       '#C2B59B',
+            terracotta: '#C75C2E',
+            parchment:  '#F5F0E8',
+            espresso:   '#2C2118',
+          },
+          fontFamily: {
+            sans:  ['"Instrument Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+            serif: ['"Lora"', 'Georgia', '"Times New Roman"', 'serif'],
+            mono:  ['"IBM Plex Mono"', '"SF Mono"', '"Cascadia Code"', 'Consolas', 'monospace'],
+          },
+          letterSpacing: {
+            wide: '0.01em',
+          },
+          borderRadius: {
+            '2xl': '1rem',
+            '3xl': '1.5rem',
+            '4xl': '2rem',
+            '5xl': '2.5rem',
+            '6xl': '3rem',
+          },
+        }
+      }
+    }
+  </script>
+
+  <!-- GSAP + ScrollTrigger (deferred) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-parchment text-espresso overflow-x-hidden">
+
+  <!-- NOISE OVERLAY -->
+  <div class="noise-overlay" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <filter id="noise-filter">
+        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
+        <feColorMatrix type="saturate" values="0"/>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#noise-filter)" opacity="0.05"/>
+    </svg>
+  </div>
+
+  <!-- ===================== A. NAVBAR ===================== -->
+  <nav id="navbar" class="fixed top-5 left-1/2 z-50" style="transform: translateX(-50%); width: calc(100% - 3rem); max-width: 1200px;">
+    <div class="navbar-inner flex items-center justify-between px-5 py-3 rounded-full">
+      <!-- Logo -->
+      <a href="#" class="navbar-logo font-sans font-bold text-lg tracking-wide" aria-label="Clio Websites">
+        Clio
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div class="hidden md:flex items-center gap-7">
+        <a href="#features"   class="nav-link font-sans text-sm font-medium">Work</a>
+        <a href="#philosophy" class="nav-link font-sans text-sm font-medium">Studio</a>
+        <a href="#protocol"   class="nav-link font-sans text-sm font-medium">Process</a>
+        <a href="#pricing"    class="nav-link font-sans text-sm font-medium">Packages</a>
+      </div>
+
+      <!-- CTA + Hamburger -->
+      <div class="flex items-center gap-3">
+        <a href="#pricing" class="btn-primary hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold">
+          Book a Call
+        </a>
+        <button id="hamburger" class="md:hidden p-2 flex flex-col gap-[5px]" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line block w-5 h-0.5 rounded-full transition-all duration-300"></span>
+          <span class="hamburger-line block w-5 h-0.5 rounded-full transition-all duration-300"></span>
+          <span class="hamburger-line block w-4 h-0.5 rounded-full transition-all duration-300"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobile-menu" class="fixed inset-0 z-40 hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <div class="absolute inset-0 bg-parchment/95 backdrop-blur-xl"></div>
+    <div class="relative h-full flex flex-col items-center justify-center gap-8">
+      <a href="#features"   class="mobile-nav-link font-sans font-semibold text-3xl text-espresso" data-close-menu>Work</a>
+      <a href="#philosophy" class="mobile-nav-link font-sans font-semibold text-3xl text-espresso" data-close-menu>Studio</a>
+      <a href="#protocol"   class="mobile-nav-link font-sans font-semibold text-3xl text-espresso" data-close-menu>Process</a>
+      <a href="#pricing"    class="mobile-nav-link font-sans font-semibold text-3xl text-espresso" data-close-menu>Packages</a>
+      <a href="#pricing"    class="btn-primary mt-6 px-10 py-4 rounded-full text-lg font-semibold" data-close-menu>Book a Call</a>
+    </div>
+    <button id="close-menu" class="absolute top-7 right-7 p-2 text-espresso" aria-label="Close menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ===================== B. HERO ===================== -->
+  <section id="hero" class="relative h-dvh flex items-end overflow-hidden">
+    <img
+      src="https://images.unsplash.com/photo-1505144808419-1957a94ca61e?w=1200&q=80"
+      alt="Warm desert landscape with soft golden light"
+      class="absolute inset-0 w-full h-full object-cover"
+      fetchpriority="high"
+      onerror="this.onerror=null; this.style.background='linear-gradient(135deg, #C2B59B, #2C2118)'; this.style.opacity='0.3'; this.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/55 to-transparent"></div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 px-8 md:px-16 lg:px-24 pb-20 md:pb-28 w-full max-w-5xl">
+      <p class="font-mono text-[11px] text-sand/50 tracking-[0.25em] uppercase mb-5" data-hero-animate>
+        Clio Websites — Est. Canada
+      </p>
+      <h1 class="hero-headline mb-6">
+        <span class="block font-sans font-bold text-4xl md:text-6xl lg:text-7xl text-sand/90 leading-tight tracking-tight" data-hero-animate>
+          Crafted for
+        </span>
+        <span class="block font-serif italic text-[4.5rem] md:text-[8rem] lg:text-[10rem] text-parchment leading-none" data-hero-animate>
+          Business.
+        </span>
+      </h1>
+      <p class="font-sans text-sand/65 text-lg md:text-xl max-w-md leading-relaxed mb-8" data-hero-animate>
+        Canada's most trusted web design studio. We turn your vision into a digital instrument that works.
+      </p>
+      <div data-hero-animate>
+        <a href="#pricing" class="btn-primary inline-flex items-center gap-3 px-8 py-4 rounded-full text-base font-semibold w-full md:w-auto justify-center md:justify-start">
+          Book a Consultation
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="2" y1="7.5" x2="13" y2="7.5"/>
+            <polyline points="9,3.5 13,7.5 9,11.5"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 right-8 md:right-16 flex items-center gap-3 text-sand/35 select-none" aria-hidden="true">
+      <span class="font-mono text-[10px] tracking-widest uppercase">Scroll</span>
+      <div class="w-10 h-px bg-sand/20 relative overflow-hidden rounded-full">
+        <div class="scroll-ticker absolute inset-y-0 left-0 w-full bg-sand/50 rounded-full"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== C. FEATURES ===================== -->
+  <section id="features" class="py-24 md:py-32 px-8 md:px-16 lg:px-24">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-14">
+        <p class="font-mono text-[11px] text-terracotta tracking-[0.25em] uppercase mb-3">What We Deliver</p>
+        <h2 class="font-sans font-bold text-3xl md:text-5xl text-espresso max-w-xl leading-tight tracking-tight">
+          Three pillars.<br/>One digital studio.
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <!-- Card 1: Metric Ticker — Design That Converts -->
+        <div id="card-metrics" class="feature-card rounded-4xl p-8 border border-sand/30 bg-parchment shadow-sm flex flex-col gap-6" style="min-height: 420px;">
+          <div>
+            <p class="font-mono text-[10px] text-terracotta tracking-[0.2em] uppercase mb-2">Results-Driven</p>
+            <h3 class="font-sans font-bold text-xl text-espresso mb-2 tracking-tight">Design That Converts</h3>
+            <p class="font-sans text-sm text-espresso/55 leading-relaxed">Award-winning design that turns visitors into paying clients, measurably and consistently.</p>
+          </div>
+          <div class="flex-1 flex flex-col justify-center">
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="metric-item flex flex-col items-center gap-1.5">
+                <div class="font-mono font-bold text-4xl text-espresso metric-number" data-target="94" data-suffix="%">0</div>
+                <div class="font-mono text-[10px] text-sand/70 leading-tight">Client<br/>Satisfaction</div>
+              </div>
+              <div class="metric-item flex flex-col items-center gap-1.5">
+                <div class="font-mono font-bold text-4xl text-terracotta metric-number" data-target="340" data-suffix="">0</div>
+                <div class="font-mono text-[10px] text-sand/70 leading-tight">Sites<br/>Delivered</div>
+              </div>
+              <div class="metric-item flex flex-col items-center gap-1.5">
+                <div class="font-mono font-bold text-4xl text-espresso metric-number" data-target="12" data-suffix="yr">0</div>
+                <div class="font-mono text-[10px] text-sand/70 leading-tight">Years in<br/>Canada</div>
+              </div>
+            </div>
+            <div class="h-px bg-sand/15 my-5"></div>
+            <div class="flex items-center justify-center gap-2">
+              <div class="w-1.5 h-1.5 rounded-full bg-terracotta pulse-dot-anim" aria-hidden="true"></div>
+              <span class="font-mono text-[10px] text-espresso/30 tracking-wider">LIVE METRICS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Pulse Monitor — Built for Speed -->
+        <div id="card-pulse" class="feature-card rounded-4xl p-8 border border-sand/30 bg-parchment shadow-sm flex flex-col gap-6" style="min-height: 420px;">
+          <div>
+            <p class="font-mono text-[10px] text-terracotta tracking-[0.2em] uppercase mb-2">Performance</p>
+            <h3 class="font-sans font-bold text-xl text-espresso mb-2 tracking-tight">Built for Speed</h3>
+            <p class="font-sans text-sm text-espresso/55 leading-relaxed">Custom-built, SEO-optimized sites engineered to load fast and rank at the top of Google.</p>
+          </div>
+          <div class="flex-1 flex flex-col justify-center gap-4">
+            <div class="relative">
+              <svg id="pulse-svg" viewBox="0 0 280 72" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full" aria-label="Performance waveform">
+                <!-- Background grid lines -->
+                <line x1="0" y1="36" x2="280" y2="36" stroke="#C2B59B" stroke-width="0.5" opacity="0.2"/>
+                <line x1="0" y1="18" x2="280" y2="18" stroke="#C2B59B" stroke-width="0.5" opacity="0.1"/>
+                <line x1="0" y1="54" x2="280" y2="54" stroke="#C2B59B" stroke-width="0.5" opacity="0.1"/>
+                <!-- Primary waveform -->
+                <path id="pulse-path-1" d="M0,36 L30,36 L42,36 L52,8 L60,64 L68,22 L76,50 L84,36 L120,36 L280,36"
+                  stroke="#C75C2E" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Secondary waveform -->
+                <path id="pulse-path-2" d="M0,44 L20,44 L32,44 L42,20 L50,60 L58,30 L66,52 L74,44 L100,44 L280,44"
+                  stroke="#C2B59B" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
+                <!-- Pulse dot -->
+                <circle id="pulse-dot" cx="52" cy="8" r="3" fill="#C75C2E"/>
+              </svg>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div>
+                <div class="font-mono text-sm font-bold text-espresso" id="pm-speed">99</div>
+                <div class="font-mono text-[10px] text-sand/60 mt-0.5">SPEED</div>
+              </div>
+              <div>
+                <div class="font-mono text-sm font-bold text-terracotta" id="pm-seo">100</div>
+                <div class="font-mono text-[10px] text-sand/60 mt-0.5">SEO</div>
+              </div>
+              <div>
+                <div class="font-mono text-sm font-bold text-espresso" id="pm-load">0.8s</div>
+                <div class="font-mono text-[10px] text-sand/60 mt-0.5">LOAD</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="w-1.5 h-1.5 rounded-full bg-terracotta pulse-dot-anim" aria-hidden="true"></div>
+              <span class="font-mono text-[10px] text-espresso/30 tracking-wider">LIVE PERFORMANCE MONITOR</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Progress Pipeline — Trusted Partnership -->
+        <div id="card-pipeline" class="feature-card rounded-4xl p-8 border border-sand/30 bg-parchment shadow-sm flex flex-col gap-6" style="min-height: 420px;">
+          <div>
+            <p class="font-mono text-[10px] text-terracotta tracking-[0.2em] uppercase mb-2">Our Process</p>
+            <h3 class="font-sans font-bold text-xl text-espresso mb-2 tracking-tight">Trusted Partnership</h3>
+            <p class="font-sans text-sm text-espresso/55 leading-relaxed">Canada's dedicated web partner — from discovery to launch and beyond. Every step, together.</p>
+          </div>
+          <div class="flex-1 flex flex-col justify-center">
+            <div class="relative flex flex-col gap-0" id="pipeline-stages">
+              <!-- Connector line background -->
+              <div class="pipeline-track absolute left-[13px] top-5 bottom-5 w-px bg-sand/20 rounded-full"></div>
+              <!-- Connector fill (animated) -->
+              <div class="pipeline-fill absolute left-[13px] top-5 w-px bg-terracotta rounded-full transition-all duration-700 ease-in-out" id="pipeline-fill" style="height: 0px; max-height: calc(100% - 2.5rem);"></div>
+
+              <div class="pipeline-stage flex items-center gap-4 py-3 relative" data-stage="0">
+                <div class="pipeline-node w-7 h-7 rounded-full border-2 border-sand/30 bg-parchment flex items-center justify-center z-10 flex-shrink-0 transition-all duration-300">
+                  <div class="w-2 h-2 rounded-full bg-sand/30 transition-all duration-300"></div>
+                </div>
+                <span class="pipeline-label font-mono text-xs text-espresso/40 transition-all duration-300">Discovery</span>
+              </div>
+              <div class="pipeline-stage flex items-center gap-4 py-3 relative" data-stage="1">
+                <div class="pipeline-node w-7 h-7 rounded-full border-2 border-sand/30 bg-parchment flex items-center justify-center z-10 flex-shrink-0 transition-all duration-300">
+                  <div class="w-2 h-2 rounded-full bg-sand/30 transition-all duration-300"></div>
+                </div>
+                <span class="pipeline-label font-mono text-xs text-espresso/40 transition-all duration-300">Strategy</span>
+              </div>
+              <div class="pipeline-stage flex items-center gap-4 py-3 relative" data-stage="2">
+                <div class="pipeline-node w-7 h-7 rounded-full border-2 border-sand/30 bg-parchment flex items-center justify-center z-10 flex-shrink-0 transition-all duration-300">
+                  <div class="w-2 h-2 rounded-full bg-sand/30 transition-all duration-300"></div>
+                </div>
+                <span class="pipeline-label font-mono text-xs text-espresso/40 transition-all duration-300">Design</span>
+              </div>
+              <div class="pipeline-stage flex items-center gap-4 py-3 relative" data-stage="3">
+                <div class="pipeline-node w-7 h-7 rounded-full border-2 border-sand/30 bg-parchment flex items-center justify-center z-10 flex-shrink-0 transition-all duration-300">
+                  <div class="w-2 h-2 rounded-full bg-sand/30 transition-all duration-300"></div>
+                </div>
+                <span class="pipeline-label font-mono text-xs text-espresso/40 transition-all duration-300">Build & Launch</span>
+              </div>
+              <div class="pipeline-stage flex items-center gap-4 py-3 relative" data-stage="4">
+                <div class="pipeline-node w-7 h-7 rounded-full border-2 border-sand/30 bg-parchment flex items-center justify-center z-10 flex-shrink-0 transition-all duration-300">
+                  <div class="w-2 h-2 rounded-full bg-sand/30 transition-all duration-300"></div>
+                </div>
+                <span class="pipeline-label font-mono text-xs text-espresso/40 transition-all duration-300">Growth & Support</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== D. PHILOSOPHY ===================== -->
+  <section id="philosophy" class="relative py-28 md:py-44 px-8 md:px-16 lg:px-24 overflow-hidden bg-espresso rounded-5xl mx-4 md:mx-8 mb-8">
+    <img
+      src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&q=75"
+      alt="Warm ceramic and linen textures"
+      class="philosophy-bg absolute inset-0 w-full h-full object-cover opacity-[0.07]"
+      loading="lazy"
+      onerror="this.onerror=null; this.style.display='none';"
+    />
+    <div class="relative z-10 max-w-5xl mx-auto">
+      <p class="font-mono text-[11px] text-sand/30 tracking-[0.25em] uppercase mb-12">Our Belief</p>
+      <p class="font-sans text-sand/45 text-base md:text-lg mb-7 leading-relaxed philosophy-line-1" style="max-width: 560px;">
+        Most agencies focus on: templates, rapid delivery, and cookie-cutter results.
+      </p>
+      <p class="font-serif italic text-3xl md:text-5xl lg:text-6xl text-parchment leading-tight philosophy-line-2">
+        We focus on: websites that <em class="text-terracotta not-italic font-semibold">generate</em><br class="hidden md:block"/> real revenue.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== E. PROTOCOL — Sticky Stack ===================== -->
+  <section id="protocol" class="py-16 px-4 md:px-8 lg:px-12">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-12 px-4 md:px-8">
+        <p class="font-mono text-[11px] text-terracotta tracking-[0.25em] uppercase mb-3">How We Work</p>
+        <h2 class="font-sans font-bold text-3xl md:text-5xl text-espresso tracking-tight">Three steps to launch.</h2>
+      </div>
+
+      <!-- Protocol Cards -->
+      <div id="protocol-stack" class="protocol-stack-wrapper">
+
+        <!-- Card 1 -->
+        <div class="protocol-card rounded-5xl p-10 md:p-16 flex flex-col justify-between bg-parchment border border-sand/30 shadow-sm mb-6 md:mb-0" style="min-height: 80vh;">
+          <div class="flex items-start justify-between">
+            <span class="font-mono text-xs text-sand/40 tracking-[0.2em]">01 / 03</span>
+            <!-- Rotating concentric circles motif -->
+            <div class="w-20 h-20 md:w-28 md:h-28 opacity-60" aria-hidden="true">
+              <svg viewBox="0 0 112 112" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                <circle cx="56" cy="56" r="50" stroke="#C2B59B" stroke-width="0.75" opacity="0.5"/>
+                <circle cx="56" cy="56" r="36" stroke="#C75C2E" stroke-width="1.25" opacity="0.7"/>
+                <circle cx="56" cy="56" r="22" stroke="#C2B59B" stroke-width="0.75" opacity="0.5"/>
+                <circle cx="56" cy="56" r="6" fill="#C75C2E" opacity="0.8"/>
+                <line x1="56" y1="6" x2="56" y2="106" stroke="#C2B59B" stroke-width="0.5" opacity="0.2"/>
+                <line x1="6" y1="56" x2="106" y2="56" stroke="#C2B59B" stroke-width="0.5" opacity="0.2"/>
+                <g class="geo-spin" style="transform-origin: 56px 56px;">
+                  <ellipse cx="56" cy="56" rx="50" ry="16" stroke="#C75C2E" stroke-width="0.75" fill="none" opacity="0.25"/>
+                  <ellipse cx="56" cy="56" rx="36" ry="11" stroke="#C2B59B" stroke-width="0.5" fill="none" opacity="0.2"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="max-w-lg">
+            <h3 class="font-sans font-bold text-2xl md:text-4xl text-espresso mb-4 tracking-tight">Discovery & Strategy</h3>
+            <p class="font-sans text-espresso/55 text-base md:text-lg leading-relaxed">We immerse ourselves in your business, competitors, and audience — uncovering exactly what your website needs to win. No guesswork, just data-backed strategy that sets your foundation for growth.</p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="protocol-card rounded-5xl p-10 md:p-16 flex flex-col justify-between bg-espresso border border-sand/10 shadow-md mb-6 md:mb-0" style="min-height: 80vh;">
+          <div class="flex items-start justify-between">
+            <span class="font-mono text-xs text-sand/25 tracking-[0.2em]">02 / 03</span>
+            <!-- Scanning grid motif -->
+            <div class="w-20 h-20 md:w-28 md:h-28 opacity-60" aria-hidden="true">
+              <svg viewBox="0 0 112 112" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full" overflow="visible">
+                <g opacity="0.25">
+                  <line x1="14" y1="20" x2="98" y2="20" stroke="#C2B59B" stroke-width="0.5"/>
+                  <line x1="14" y1="34" x2="98" y2="34" stroke="#C2B59B" stroke-width="0.5"/>
+                  <line x1="14" y1="48" x2="98" y2="48" stroke="#C2B59B" stroke-width="0.5"/>
+                  <line x1="14" y1="62" x2="98" y2="62" stroke="#C2B59B" stroke-width="0.5"/>
+                  <line x1="14" y1="76" x2="98" y2="76" stroke="#C2B59B" stroke-width="0.5"/>
+                  <line x1="14" y1="90" x2="98" y2="90" stroke="#C2B59B" stroke-width="0.5"/>
+                </g>
+                <line class="scan-laser" x1="14" y1="20" x2="98" y2="20" stroke="#C75C2E" stroke-width="2.5" opacity="0.9" stroke-linecap="round"/>
+                <rect class="scan-glow" x="14" y="16" width="84" height="8" fill="#C75C2E" opacity="0.08" rx="1"/>
+              </svg>
+            </div>
+          </div>
+          <div class="max-w-lg">
+            <h3 class="font-sans font-bold text-2xl md:text-4xl text-parchment mb-4 tracking-tight">Design & Craft</h3>
+            <p class="font-sans text-sand/55 text-base md:text-lg leading-relaxed">Pixel-perfect design built around your brand identity. Every layout, colour, and interaction is crafted to guide visitors toward your most important actions and convert them into clients.</p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="protocol-card rounded-5xl p-10 md:p-16 flex flex-col justify-between border-0 shadow-md mb-6 md:mb-0" style="min-height: 80vh; background-color: #C75C2E;">
+          <div class="flex items-start justify-between">
+            <span class="font-mono text-xs tracking-[0.2em]" style="color: rgba(245,240,232,0.45)">03 / 03</span>
+            <!-- EKG waveform motif -->
+            <div class="w-20 h-16 md:w-28 md:h-20 opacity-70" aria-hidden="true">
+              <svg viewBox="0 0 112 56" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                <path class="ekg-path" d="M0,28 L18,28 L26,28 L34,7 L40,49 L46,17 L52,39 L58,28 L72,28 L112,28"
+                  stroke="#F5F0E8" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <path class="ekg-path-secondary" d="M0,36 L14,36 L22,36 L30,15 L36,53 L42,25 L48,45 L54,36 L68,36 L112,36"
+                  stroke="#F5F0E8" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.3"/>
+              </svg>
+            </div>
+          </div>
+          <div class="max-w-lg">
+            <h3 class="font-sans font-bold text-2xl md:text-4xl mb-4 tracking-tight" style="color: #F5F0E8;">Launch & Grow</h3>
+            <p class="font-sans text-base md:text-lg leading-relaxed" style="color: rgba(245,240,232,0.75);">We deploy, optimize, and support your new website — monitoring performance and iterating on results so your site keeps improving and generating more business long after launch day.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== F. PRICING ===================== -->
+  <section id="pricing" class="py-24 md:py-32 px-8 md:px-16 lg:px-24">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <p class="font-mono text-[11px] text-terracotta tracking-[0.25em] uppercase mb-3">Packages</p>
+        <h2 class="font-sans font-bold text-3xl md:text-5xl text-espresso mb-4 tracking-tight">Choose your path.</h2>
+        <p class="font-sans text-espresso/45 max-w-sm mx-auto">No templates. No surprises. Every package is a genuine partnership.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 items-center">
+
+        <!-- Essential -->
+        <div class="pricing-card rounded-4xl p-8 border border-sand/30 bg-parchment shadow-sm flex flex-col">
+          <div class="mb-6">
+            <p class="font-mono text-[10px] text-sand/60 tracking-[0.2em] uppercase mb-3">Essential</p>
+            <div class="font-sans font-bold text-5xl text-espresso mb-1 tracking-tight">$2,500</div>
+            <p class="font-sans text-sm text-espresso/35">CAD · one-time</p>
+          </div>
+          <ul class="flex flex-col gap-3.5 mb-8 flex-1">
+            <li class="flex items-start gap-3 font-sans text-sm text-espresso/65 leading-relaxed">
+              <svg class="w-4 h-4 text-terracotta flex-shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="3,8 6.5,11.5 13,5"/></svg>
+              5-page custom website design
+            </li>
+            <li class="flex items-start gap-3 font-sans text-sm text-espresso/65 leading-relaxed">
+              <svg class="w-4 h-4 text-terracotta flex-shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="3,8 6.5,11.5 13,5"/></svg>
+              Mobile-responsive development
+            </li>
+            <li class="flex items-start gap-3 font-sans text-sm text-espresso/65 leading-relaxed">
+              <svg class="w-4 h-4 text-terracotta flex-shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="3,8 6.5,11.5 13,5"/></svg>
+              Basic on-page SEO setup
+            </li>
+            <li class="flex items-start gap-3 font-sans text-sm text-espresso/65 leading-relaxed">
+              <svg class="w-4 h-4 text-terracotta flex-shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="3,8 6.5,11.5 13,5"/></svg>
+              30-day post-launch support
+            </li>
+          </ul>
+          <a href="#" class="btn-outline block w-full text-center py-3.5 rounded-full font-semibold text-sm">Book a Call</a>
+        </div>
+
+        <!-- Performance (Featured) -->
+        <div class="pricing-card pricing-featured rounded-4xl p-8 bg-espresso shadow-2xl flex flex-col" style="transform: scale(1.04); ring: 2px solid rgba(199,92,46,0.4);">
+          <div class="mb-6">
+            <div class="flex items-center justify-between mb-3">
+              <p class="font-mono text-[10px] text-sand/35 tracking-[0.2em] uppercase">Performance</p>
+              <span class="font-mono text-[10px] bg-terracotta text-parchment px-2.5 py-1 rounded-full tracking-wide">Most Popular</span>
+            </div>
+            <div class="font-sans font-bold text-5xl text-parchment mb-1 tracking-tight">$5,500</div>
+            <p class="font-sans text-sm text-sand/30">CAD · one-time</p>
+          </div>
+          <ul class="flex flex-col gap-3.5 mb-8 flex-1">
+            <li class="flex items-start gap-3 font-sans text-sm text-sand/70 leading-relaxed">
+              <svg class="w-4 h-4 text-terracotta flex-shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="3,8 6.5,11.5 13,5"/></svg>
+              Up to 15 pages, custom design
+            </li>
+            <li class="flex items-start gap-3 font-sans text-sm text-sand/70 leading-relaxed">
+              <svg class="w-4 h-4 text-terracotta flex-shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="3,8 6.5,11.5 13,5"/></svg>
+              Advanced SEO & speed optimization
+            </li>
+            <li class="flex items-start gap-3 font-sans text-sm text-sand/70 leading-relaxed">
+              <svg class="w-4 h-4 text-terracotta flex-shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="3,8 6.5,11.5 13,5"/></svg>
+              CMS integration & blog setup
+            </li>
+            <li class="flex items-start gap-3 font-sans text-sm text-sand/70 leading-relaxed">
+              <svg class="w-4 h-4 text-terracotta flex-shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="3,8 6.5,11.5 13,5"/></svg>
+              Analytics & conversion tracking
+            </li>
+            <li class="flex items-start gap-3 font-sans text-sm text-sand/70 leading-relaxed">
+              <svg class="w-4 h-4 text-terracotta flex-shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="3,8 6.5,11.5 13,5"/></svg>
+              90-day dedicated growth support
+            </li>
+          </ul>
+          <a href="#" class="btn-primary block w-full text-center py-3.5 rounded-full font-semibold text-sm">Book a Call</a>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="pricing-card rounded-4xl p-8 border border-sand/30 bg-parchment shadow-sm flex flex-col">
+          <div class="mb-6">
+            <p class="font-mono text-[10px] text-sand/60 tracking-[0.2em] uppercase mb-3">Enterprise</p>
+            <div class="font-sans font-bold text-5xl text-espresso mb-1 tracking-tight">Custom</div>
+            <p class="font-sans text-sm text-espresso/35">Scoped to your needs</p>
+          </div>
+          <ul class="flex flex-col gap-3.5 mb-8 flex-1">
+            <li class="flex items-start gap-3 font-sans text-sm text-espresso/65 leading-relaxed">
+              <svg class="w-4 h-4 text-terracotta flex-shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="3,8 6.5,11.5 13,5"/></svg>
+              Full digital presence strategy
+            </li>
+            <li class="flex items-start gap-3 font-sans text-sm text-espresso/65 leading-relaxed">
+              <svg class="w-4 h-4 text-terracotta flex-shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="3,8 6.5,11.5 13,5"/></svg>
+              E-commerce & custom web applications
+            </li>
+            <li class="flex items-start gap-3 font-sans text-sm text-espresso/65 leading-relaxed">
+              <svg class="w-4 h-4 text-terracotta flex-shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="3,8 6.5,11.5 13,5"/></svg>
+              Multi-location SEO campaigns
+            </li>
+            <li class="flex items-start gap-3 font-sans text-sm text-espresso/65 leading-relaxed">
+              <svg class="w-4 h-4 text-terracotta flex-shrink-0 mt-0.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><polyline points="3,8 6.5,11.5 13,5"/></svg>
+              Dedicated Canadian account manager
+            </li>
+          </ul>
+          <a href="#" class="btn-outline block w-full text-center py-3.5 rounded-full font-semibold text-sm">Book a Call</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== G. FOOTER ===================== -->
+  <footer class="bg-espresso rounded-t-6xl px-8 md:px-16 lg:px-24 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-4 gap-10 mb-14">
+        <!-- Brand -->
+        <div class="md:col-span-2">
+          <div class="font-sans font-bold text-2xl text-parchment mb-3 tracking-tight">Clio</div>
+          <p class="font-sans text-sand/40 text-sm leading-relaxed max-w-xs">Top-rated Canadian web design studio.</p>
+          <div class="flex items-center gap-2.5 mt-7">
+            <div class="w-1.5 h-1.5 rounded-full bg-green-400 pulse-dot-anim" aria-hidden="true"></div>
+            <span class="font-mono text-[10px] text-sand/25 tracking-wider">SYSTEM OPERATIONAL</span>
+          </div>
+        </div>
+        <!-- Studio links -->
+        <div>
+          <p class="font-mono text-[10px] text-sand/25 tracking-[0.2em] uppercase mb-5">Studio</p>
+          <ul class="flex flex-col gap-3">
+            <li><a href="#features"   class="footer-link font-sans text-sm text-sand/40 hover:text-sand">Our Work</a></li>
+            <li><a href="#philosophy" class="footer-link font-sans text-sm text-sand/40 hover:text-sand">About</a></li>
+            <li><a href="#protocol"   class="footer-link font-sans text-sm text-sand/40 hover:text-sand">Process</a></li>
+            <li><a href="#"           class="footer-link font-sans text-sm text-sand/40 hover:text-sand">Blog</a></li>
+          </ul>
+        </div>
+        <!-- Contact links -->
+        <div>
+          <p class="font-mono text-[10px] text-sand/25 tracking-[0.2em] uppercase mb-5">Contact</p>
+          <ul class="flex flex-col gap-3">
+            <li><a href="#pricing" class="footer-link font-sans text-sm text-sand/40 hover:text-sand">Book a Call</a></li>
+            <li><a href="#"        class="footer-link font-sans text-sm text-sand/40 hover:text-sand">hello@cliowebsites.ca</a></li>
+            <li><a href="#"        class="footer-link font-sans text-sm text-sand/40 hover:text-sand">Careers</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-sand/10 pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <p class="font-mono text-[10px] text-sand/15">© 2025 Clio Websites Inc. All rights reserved. Canada.</p>
+        <div class="flex gap-6">
+          <a href="#" class="footer-link font-mono text-[10px] text-sand/15 hover:text-sand/30">Privacy Policy</a>
+          <a href="#" class="footer-link font-mono text-[10px] text-sand/15 hover:text-sand/30">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

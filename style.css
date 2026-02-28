@@ -1,0 +1,376 @@
+/* =======================================================
+   CLIO WEBSITES — Desert Mono (Preset F)
+   Custom CSS — supplements Tailwind Play CDN
+   All animated elements default to visible states.
+   GSAP sets initial hidden states inside its guard block.
+   ======================================================= */
+
+/* === CSS CUSTOM PROPERTIES === */
+:root {
+  --sand:       #C2B59B;
+  --terracotta: #C75C2E;
+  --parchment:  #F5F0E8;
+  --espresso:   #2C2118;
+  --radius-card: 2rem;
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* === GLOBAL RESET SUPPLEMENT === */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--parchment);
+  color: var(--espresso);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* === NOISE OVERLAY === */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.05;
+}
+
+/* === TYPOGRAPHY HELPERS === */
+.font-serif-italic {
+  font-family: 'Lora', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+}
+
+/* === NAVBAR === */
+.navbar-inner {
+  background: transparent;
+  border: 1px solid transparent;
+  transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+  will-change: background;
+}
+
+.navbar-inner.scrolled {
+  background: rgba(245, 240, 232, 0.82);
+  border-color: rgba(194, 181, 155, 0.35);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 4px 40px rgba(44, 33, 24, 0.07);
+}
+
+.navbar-logo {
+  color: rgba(245, 240, 232, 0.9);
+  transition: color 0.5s ease;
+  text-decoration: none;
+}
+
+.navbar-logo.scrolled {
+  color: var(--espresso);
+}
+
+.nav-link {
+  color: rgba(245, 240, 232, 0.6);
+  text-decoration: none;
+  transition: color 0.4s ease, transform 0.2s ease;
+}
+
+.nav-link.scrolled {
+  color: rgba(44, 33, 24, 0.55);
+}
+
+.nav-link:hover {
+  transform: translateY(-1px);
+  color: rgba(245, 240, 232, 0.95);
+}
+
+.nav-link.scrolled:hover {
+  color: var(--espresso);
+}
+
+/* Hamburger line colour (always adapts) */
+.hamburger-line {
+  background-color: rgba(245, 240, 232, 0.8);
+  transition: background-color 0.4s ease, transform 0.3s ease, opacity 0.3s ease;
+}
+
+#navbar.scrolled .hamburger-line {
+  background-color: var(--espresso);
+}
+
+/* Mobile menu open state → animate hamburger to X */
+#hamburger.is-open .hamburger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+#hamburger.is-open .hamburger-line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+#hamburger.is-open .hamburger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+  width: 1.25rem;
+}
+
+/* === BUTTONS === */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--terracotta);
+  color: var(--parchment);
+  font-family: 'Instrument Sans', -apple-system, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  transition: transform 0.25s var(--ease-smooth), box-shadow 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateX(-105%);
+  transition: transform 0.35s var(--ease-smooth);
+}
+
+.btn-primary:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 36px rgba(199, 92, 46, 0.35);
+}
+
+.btn-primary:hover::before {
+  transform: translateX(0);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-outline {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  border: 1.5px solid rgba(194, 181, 155, 0.45);
+  color: var(--espresso);
+  font-family: 'Instrument Sans', -apple-system, sans-serif;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.25s var(--ease-smooth), border-color 0.25s ease, color 0.25s ease;
+  cursor: pointer;
+}
+
+.btn-outline:hover {
+  transform: scale(1.03);
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+
+/* === FEATURE CARDS === */
+.feature-card {
+  transition: transform 0.35s var(--ease-smooth), box-shadow 0.35s ease;
+  will-change: transform;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 64px rgba(44, 33, 24, 0.10);
+}
+
+/* === PIPELINE NODES === */
+.pipeline-node.active {
+  border-color: var(--terracotta) !important;
+  background-color: var(--terracotta) !important;
+  box-shadow: 0 0 0 4px rgba(199, 92, 46, 0.15);
+}
+
+.pipeline-node.active > div {
+  background-color: var(--parchment) !important;
+}
+
+.pipeline-label.active {
+  color: var(--espresso) !important;
+  opacity: 1 !important;
+  font-weight: 600;
+}
+
+/* === PULSE DOT ANIMATION === */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.35; transform: scale(0.75); }
+}
+
+.pulse-dot-anim {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+/* === SCAN LASER ANIMATION (Protocol Card 2) === */
+@keyframes scan-move {
+  0%   { transform: translateY(0px);  opacity: 0.9; }
+  85%  { transform: translateY(70px); opacity: 0.9; }
+  100% { transform: translateY(70px); opacity: 0;   }
+}
+
+.scan-laser {
+  animation: scan-move 2.2s linear infinite;
+}
+
+.scan-glow {
+  animation: scan-move 2.2s linear infinite;
+}
+
+/* === EKG WAVEFORM ANIMATION (Protocol Card 3) === */
+@keyframes draw-ekg {
+  0%   { stroke-dashoffset: 320; opacity: 1;   }
+  70%  { stroke-dashoffset: 0;   opacity: 1;   }
+  90%  { stroke-dashoffset: 0;   opacity: 0.8; }
+  100% { stroke-dashoffset: 0;   opacity: 0;   }
+}
+
+.ekg-path {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: draw-ekg 2.4s ease-in-out infinite;
+}
+
+.ekg-path-secondary {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: draw-ekg 2.4s ease-in-out 0.35s infinite;
+}
+
+/* === ROTATING CONCENTRIC CIRCLES (Protocol Card 1) === */
+@keyframes geo-spin {
+  from { transform: rotate(0deg);   }
+  to   { transform: rotate(360deg); }
+}
+
+.geo-spin {
+  animation: geo-spin 16s linear infinite;
+  transform-origin: 56px 56px;
+}
+
+/* === SCROLL TICKER (Hero) === */
+@keyframes scroll-tick {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%);  }
+}
+
+.scroll-ticker {
+  animation: scroll-tick 2s ease-in-out infinite;
+}
+
+/* === METRIC GLOW (after count-up) === */
+@keyframes metric-glow {
+  0%, 100% { text-shadow: none; }
+  50%       { text-shadow: 0 0 16px rgba(199, 92, 46, 0.45); }
+}
+
+.metric-glow {
+  animation: metric-glow 2.5s ease-in-out infinite;
+}
+
+/* === MOBILE MENU OPEN STATE === */
+#mobile-menu.open {
+  display: block !important;
+}
+
+.mobile-nav-link {
+  text-decoration: none;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.mobile-nav-link:hover {
+  transform: translateY(-2px);
+  color: var(--terracotta);
+}
+
+/* === FOOTER LINKS === */
+.footer-link {
+  transition: color 0.25s ease, transform 0.2s ease;
+}
+
+.footer-link:hover {
+  transform: translateY(-1px);
+}
+
+/* === PHILOSOPHY SECTION === */
+.philosophy-line-1,
+.philosophy-line-2 {
+  opacity: 1;
+  transform: none;
+}
+
+/* === HERO ANIMATE — visible defaults === */
+[data-hero-animate] {
+  opacity: 1;
+  transform: none;
+}
+
+/* === PROTOCOL CARDS — DESKTOP STICKY STACK === */
+@media (min-width: 1024px) {
+  .protocol-stack-wrapper {
+    position: relative;
+  }
+
+  .protocol-card {
+    position: sticky;
+    top: 0;
+    min-height: 100vh !important;
+  }
+}
+
+/* === PRICING FEATURED CARD RING === */
+.pricing-featured {
+  box-shadow: 0 0 0 2px rgba(199, 92, 46, 0.35), 0 32px 80px rgba(44, 33, 24, 0.25);
+}
+
+/* === RESPONSIVE OVERRIDES === */
+
+/* Tablet */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .pricing-featured {
+    transform: none !important;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  /* Disable sticky stack on mobile */
+  .protocol-card {
+    position: static !important;
+    min-height: 80vh !important;
+  }
+
+  /* Pricing featured card — no scale shift on mobile */
+  .pricing-featured {
+    transform: none !important;
+  }
+
+  /* Feature cards auto-height on mobile */
+  .feature-card {
+    min-height: auto !important;
+  }
+
+  /* Reduce hero animation complexity */
+  [data-hero-animate] {
+    transition: none;
+  }
+}
+
+/* === CSS PERFORMANCE: only blur on navbar === */
+/* (backdrop-filter is only used on .navbar-inner.scrolled and #mobile-menu overlay,
+   keeping simultaneous blur elements to ≤ 2) */
